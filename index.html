@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Card Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./scss/main.css" />
+  </head>
+  <body>  
+    <main class="page">
+      <header class="page__header">
+        <h1 class="page__title">Product Card Design</h1>
+        <p class="page__subtitle">From Figma — interactive light &amp; dark variants</p>
+        <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          Switch to Dark Theme
+        </button>
+      </header>
+
+      <section class="cards-grid" aria-label="Product cards">
+          <div class="product-card" data-product-card tabindex="0">
+            <div class="product-card__content">
+              <div class="product-card__image">
+                <img src="assets/product-image.png" alt="Refreshing Tea in a glass cup" />
+                <div class="product-card__hit-zones">
+                  <button
+                    class="product-card__hit-zone product-card__hit-zone--favorite"
+                    type="button"
+                    aria-label="Toggle favorite"
+                    data-favorite
+                  ></button>
+                  <button
+                    class="product-card__hit-zone product-card__hit-zone--add"
+                    type="button"
+                    aria-label="Add to cart"
+                    data-add-to-cart
+                  ></button>
+                </div>
+              </div>
+
+              <div class="product-card__container">
+                <div class="product-card__text-group">
+                  <span class="product-card__badge">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path
+                        d="M6.75 1.5L7.5 4.5H10.5L8.25 6.25L9 9.25L6.75 7.5L4.5 9.25L5.25 6.25L3 4.5H6L6.75 1.5Z"
+                        fill="white"
+                      />
+                    </svg>
+                    12.12 Promo
+                  </span>
+                  <h2 class="product-card__title">Refreshing Tea</h2>
+                  <p class="product-card__description">Shaken Iced Tea Lemonade</p>
+                </div>
+                <p class="product-card__price">$ 2,88</p>
+              </div>
+            </div>
+          </div>
+      </section>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,269 @@
+:root {
+  --rounded-rounded-4px: 4px;
+  --rounded-rounded-8px: 8px;
+  --product-card-bg-color: #ffffff;
+  --product-card-title: #191919;
+  --product-card-description: #4d4d4d;
+  --product-card-price-tag: #191919;
+  --chart-box-shadow-01: 0 0 16px rgba(0, 0, 0, 0.08);
+  --chart-box-shadow-01-hover: 0 4px 24px rgba(0, 0, 0, 0.14);
+  --product-card-width: 160px;
+  --product-card-padding: 8px;
+  --product-card-content-width: 144px;
+  --product-card-image-size: 144px;
+  --product-card-gap-content: 6px;
+  --product-card-gap-container: 8px;
+  --product-card-gap-text: 4px;
+  --product-card-badge-bg: #2b3;
+}
+
+[data-theme=dark] {
+  --product-card-bg-color: #191919;
+  --product-card-title: #ffffff;
+  --product-card-description: #b5b3b3;
+  --product-card-price-tag: #ffffff;
+  --chart-box-shadow-01: 0 0 16px rgba(0, 0, 0, 0.24);
+  --chart-box-shadow-01-hover: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: var(--product-card-width);
+  padding: var(--product-card-padding);
+  background-color: var(--product-card-bg-color);
+  border-radius: var(--rounded-rounded-8px);
+  box-shadow: var(--chart-box-shadow-01);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover, .product-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--chart-box-shadow-01-hover);
+}
+.product-card:hover .product-card__image img, .product-card:focus-within .product-card__image img {
+  transform: scale(1.04);
+}
+.product-card:active {
+  transform: translateY(-2px);
+}
+.product-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-card-gap-content);
+  width: var(--product-card-content-width);
+}
+.product-card__image {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--product-card-image-size);
+  height: var(--product-card-image-size);
+  overflow: hidden;
+  border-radius: var(--rounded-rounded-4px);
+}
+.product-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.product-card__hit-zones {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.product-card__hit-zone {
+  position: absolute;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: var(--rounded-rounded-4px);
+  transition: background 0.2s ease;
+}
+.product-card__hit-zone:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.product-card__hit-zone--favorite {
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+}
+.product-card__hit-zone--add {
+  right: 6px;
+  bottom: 6px;
+  width: 36px;
+  height: 36px;
+}
+.product-card.is-selected {
+  outline: 2px solid var(--product-card-title);
+  outline-offset: 2px;
+}
+.product-card__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-card-gap-container);
+  width: 100%;
+  min-height: 106px;
+}
+.product-card__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-card-gap-text);
+  width: 100%;
+}
+.product-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--product-card-gap-text);
+  height: 18px;
+  padding: 2px 4px;
+  border-radius: var(--rounded-rounded-4px);
+  background-color: var(--product-card-badge-bg);
+  color: #fff;
+  transition: transform 0.2s ease;
+  width: 100%;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  font-family: "Open Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.product-card__badge svg {
+  flex-shrink: 0;
+}
+.product-card:hover .product-card__badge, .product-card:focus-within .product-card__badge {
+  transform: scale(1.03);
+}
+.product-card__title {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--product-card-title);
+  font-family: "Open Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.product-card__description {
+  margin: 0;
+  color: var(--product-card-description);
+  word-break: break-word;
+  font-family: "Open Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.product-card__price {
+  margin: 0;
+  color: var(--product-card-price-tag);
+  white-space: nowrap;
+  font-family: "Open Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Open Sans", sans-serif;
+  background: #f5f5f5;
+  color: #191919;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+html[data-theme=dark] body {
+  background: #000000;
+  color: #ffffff;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 24px;
+}
+
+.page__header {
+  text-align: center;
+}
+
+.page__title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.page__subtitle {
+  margin: 0 0 20px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--rounded-rounded-8px);
+  background: var(--product-card-title);
+  color: var(--product-card-bg-color);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.theme-toggle:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+.theme-toggle:active {
+  transform: translateY(0);
+}
+
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  padding: 12px 20px;
+  border-radius: var(--rounded-rounded-8px);
+  background: var(--product-card-title);
+  color: var(--product-card-bg-color);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}/*# sourceMappingURL=main.css.map */

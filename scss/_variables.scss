@@ -1,0 +1,34 @@
+:root {
+  --rounded-rounded-4px: 4px;
+  --rounded-rounded-8px: 8px;
+
+  --product-card-bg-color: #ffffff;
+  --product-card-title: #191919;
+  --product-card-description: #4d4d4d;
+  --product-card-price-tag: #191919;
+
+  --chart-box-shadow-01: 0 0 16px rgba(0, 0, 0, 0.08);
+  --chart-box-shadow-01-hover: 0 4px 24px rgba(0, 0, 0, 0.14);
+
+  --product-card-width: 160px;
+  --product-card-padding: 8px;
+  --product-card-content-width: 144px;
+  --product-card-image-size: 144px;
+  --product-card-gap-content: 6px;
+  --product-card-gap-container: 8px;
+  --product-card-gap-text: 4px;
+
+  --product-card-badge-bg: #2b3;
+}
+
+[data-theme='dark'] {
+  --product-card-bg-color: #191919;
+  --product-card-title: #ffffff;
+  --product-card-description: #b5b3b3;
+  --product-card-price-tag: #ffffff;
+  --chart-box-shadow-01: 0 0 16px rgba(0, 0, 0, 0.24);
+  --chart-box-shadow-01-hover: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+
+ 

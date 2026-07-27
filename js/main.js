@@ -3,6 +3,7 @@ const toast = document.querySelector('[data-toast]');
 const cards = document.querySelectorAll('[data-product-card]');
 
 let toastTimer;
+console.log('Checking - 1')
 
 function showToast(message) {
   if (!toast) return;
